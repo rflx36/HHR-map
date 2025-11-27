@@ -1,0 +1,724 @@
+:root {
+    --scale: 0.07;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+::-webkit-scrollbar-track {
+    background:transparent; 
+  }
+
+  
+::-webkit-scrollbar-thumb {
+    background: #f1f11d80;
+    border-radius: 50px;
+  
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f1f11dbe; 
+  }
+
+#show-map{
+    display: none;
+    position: absolute;
+    z-index: 50;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    background-image: url(Images/UI/map_button.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 5px;
+    user-select: none;
+}
+#show-map:hover{
+    background-image: url(Images/UI/map_button_hovered.png);
+}
+.area-hidden{
+    display: none;
+}
+.area-unhidden{
+    display: block;
+}
+#sidebar {
+    
+
+
+    position: absolute;
+    width: 400px;
+    height: 100%;
+    z-index: 5;
+    background-color: #496648;
+    border-radius: 0px 15px 15px 0px;
+    border: 2px solid #073506;
+    user-select: none;
+
+}
+#sidebar h1 {
+    color: #FFF;
+    text-align: center;
+    font-size: 26px;
+    font-family: Comicy;
+    margin: 2px;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 1px #414141;
+
+}
+
+#sidebar-container {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    border: 2px solid #17590D;
+    background: #278C0D;
+    width: 95%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 0;
+    height: calc(100% - (15px + 30px));
+    overflow: hidden;
+}
+
+#sidebar-close{
+    position: absolute;
+    right: -15px;
+    top: 0;
+    cursor: pointer;
+}
+
+#sidebar-close:hover{
+    opacity: 0.7;
+}
+#container-main {
+    width: 365px;
+    height: fit-content;
+    border-radius: 5px;
+    border: 2px solid #083807;
+    margin: 5px;
+    background: #3DB81E;
+}
+
+#container-main p {
+    color: #FFF;
+    font-size: 20px;
+    font-family: Hey Comic;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    paint-order: stroke fill;
+    text-shadow:  -1px -1px 0 #000,0 -1px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,0 1px 0 #000,-1px 1px 0 #000,-1px 0 0 #000;
+
+    margin: 5px;
+}
+
+#cont-gap{
+    margin-bottom: 5px;
+}
+
+
+
+#temp-display{
+    position: absolute;
+    left: -30px;
+    width: 120px;
+    font-family: cursive;
+    top: -25px;
+    text-align: center;
+}
+
+
+#search{
+    height: 40px;
+    margin-top: 5px;
+    
+    margin-right: 5px;
+    margin-left: 5px;
+
+    width: 355px;
+    border-radius: 5px;
+    border: 1px #4C7A40 solid;
+    padding-left: 40px !important;
+    outline: none;
+    
+    font-family: 'Hey Comic';
+    font-size: 20px;
+ 
+}
+#search-icon{
+    
+    position: absolute;
+    margin: 13px;
+}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration { display: none; }
+
+#search::-webkit-input-placeholder{
+    color: #989898;
+}
+.container-set {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 10px;
+    margin-right: 10px;
+    user-select: none;
+}
+
+#checkbox-areas {
+    width: 32px;
+    height: 32px;
+    background-image: url("./Images/UI/checkbox.png");
+    background-repeat: no-repeat;
+    margin: 4px;
+
+    background-position-y: bottom;
+    cursor: pointer;
+}
+#checkbox-areas:hover{
+    opacity: 0.6;
+}
+#checkbox-variants {
+    width: 32px;
+    height: 32px;
+    background-image: url("./Images/UI/checkbox_checked.png");
+    background-repeat: no-repeat;
+    margin: 4px;
+    cursor: pointer;
+    background-position-y: bottom;
+}
+#checkbox-variants:hover{
+    opacity: 0.6;
+}
+
+#container-category{
+    display: flex;
+    user-select: none;
+}
+#container-category div{
+    background-image: url(./Images/UI/category_base.png);
+    background-repeat: no-repeat;
+    width: 64px;
+    display: flex;
+    justify-content: center;
+    margin-left: 6px;
+    margin-right: 6px;
+    margin-bottom: 10px;
+    background-position: bottom;
+    cursor: pointer;
+    
+    transition:transform 0.3s cubic-bezier(0.07, 0.88, 0.08, 0.87);
+
+}
+
+#container-category div:hover{
+    transform: translateY(-5px);
+    
+}
+
+.c-selected{
+    background-image: url(./Images//UI//category_base_selected.png) !important;
+    transform: translateY(-5px);
+    cursor:default !important;
+}
+
+
+#container-monsters-p {
+    margin-left: 10px;
+    font-family: 'Comicy';
+    color: white;
+    font-size: 30px;
+    text-shadow:  -1px -1px 0 #000,0 -1px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,0 1px 0 #000,-1px 1px 0 #000,-1px 0 0 #000;
+}
+
+.container-set-m {
+    display: flex;
+    
+    justify-content: end;
+    margin-right: 10px;
+}
+
+.container-set-m p {
+    margin-top: 4px;
+    margin-right: 4px;
+    color: #FFEC00;
+    font-size: 20px;
+    font-family: Hey Comic;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    /* paint-order: stroke fill; */
+    /* -webkit-text-stroke: black 1px; */
+    text-shadow:  -1px -1px 0 #000,0 -1px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,0 1px 0 #000,-1px 1px 0 #000,-1px 0 0 #000;
+
+}
+#container-monsters{
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    height: inherit;
+
+}
+
+#container-settings{
+    user-select: none;
+    display: none;
+    flex-direction: column;
+    height: inherit;
+
+}
+#container-settings p {
+    margin-left: 10px;
+    font-family: 'Comicy';
+    color: white;
+    font-size: 30px;
+    text-shadow:  -1px -1px 0 #000,0 -1px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,0 1px 0 #000,-1px 1px 0 #000,-1px 0 0 #000;
+
+}
+
+.monster-select-all {
+    width: 32px;
+    height: 32px;
+    background-image: url("./Images/UI/checkbox_checked.png");
+    background-repeat: no-repeat;
+    
+    background-position-y: bottom;
+    cursor: pointer;
+}
+
+.monster-clear {
+    width: 32px;
+    height: 32px;
+    background-image: url("./Images/UI/checkbox_clear.png");
+    background-repeat: no-repeat;
+   
+    background-position-y: bottom;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+
+.monster-list {
+    background: #56A043;
+    width: 370px;
+    margin: 5px;
+    border-radius: 5px;
+    height: 0;
+    display: inline-block;
+    flex-grow: 1;
+    display: inherit;
+}
+
+.settings-container{
+    background: #56A043;
+    width: 370px;
+    margin: 5px;
+    border-radius: 5px;
+    height: 0;
+    display: inline-block;
+    flex-grow: 1;
+    display: inherit;
+}
+
+#monster-container {
+    margin-top: 5px;
+    user-select: none;
+    height: initial;
+    /* margin: 0px; */
+    margin-left: 5px;
+    overflow-y: scroll;
+    border-radius: 5px;
+    width: 365px;
+}
+
+.m-container-set {
+    display: flex;
+    background: #95DF91;
+    
+    border-radius: 2px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.1, 0.94, 0.13, 0.99);
+}
+
+.m-container-set:hover {
+    margin-left: 10px;
+    background: #BEF4BB;
+}
+
+.m-selected{
+background: rgb(149, 215, 25);
+}
+
+.m-selected:hover{
+    background: rgb(185 223 113);
+}
+
+.m-container-set img,
+p {
+    pointer-events: none;
+}
+
+.monster-name {
+    font-size: 20px;
+    font-family: Hey Comic;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    paint-order: stroke fill;
+    text-shadow: -1px -1px 0 #000,0 -1px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,0 1px 0 #000,-1px 1px 0 #000,-1px 0 0 #000;
+    margin: 5px;
+    color: white;
+
+}
+
+#zoom {
+    width: 100%;
+    height: 100%;
+    transform-origin: 0px 0px;
+    transform: scale(1) translate(0px, 0px);
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+
+}
+
+#zoom .map {
+    width: 100%;
+    height: auto;
+}
+
+
+table,
+tr,
+td,
+th {
+
+
+
+    border: none;
+
+}
+
+table {
+    border-spacing: 0;
+    position: absolute;
+
+}
+/*
+.temppp{
+    position: relative;
+     left: 50%; 
+    bottom: 50%;
+    text-align: center;
+}
+*/
+td {
+    line-height: 0;
+    height: 250px;
+    width: 250px;
+
+ /*   border: 1px solid black; */
+    animation: 0.5s ease-in;
+
+}
+
+td img {
+
+    width: 250px;
+    height: 250px;
+    transform: scale(1.003);
+}
+
+#z-1 {
+
+    z-index: 3;
+}
+
+#z-2 {
+
+    z-index: 2;
+    transform: translate(50%, -50%) scale(2);
+}
+
+#z-3 {
+    z-index: 1;
+    transform: translate(150%, -150%) scale(4);
+}
+
+.points {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.points div {
+    position: absolute;
+}
+
+.show {
+    opacity: 1;
+
+
+}
+
+#center-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    background-color: red;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#controls-area {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(71, 145, 195, 1) 0%, rgba(149, 183, 203, 1) 54%, rgba(207, 232, 246, 1) 100%);
+    z-index: 1;
+
+}
+
+#point {
+    width: calc(10px * (1/var(--scale)));
+    height: calc(10px * (1/var(--scale)));
+    background-color: red;
+    position: absolute;
+    border-radius: 100%;
+}
+
+#monsters{
+    display: none;
+    position: absolute;
+    height: 895px;
+}
+
+.marker-loc {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+   
+
+}
+
+
+.marker-variant{
+    position: absolute;
+    background-image: url(Images/UI/map_marker_variant.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: calc(60px * (1/var(--scale)));
+    height: calc(100px * (1/var(--scale)));
+    z-index: 3;
+}
+
+.marker-variant img{
+    border-radius: 100%;
+    border: calc(1px * (1/var(--scale))) black solid;
+    width: calc(50px * (1/var(--scale)));
+   
+    margin: calc(4px * (1/var(--scale)));
+}
+
+.marker {
+    position: absolute;
+    background-image: url(Images/UI/map_marker.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+    background-position: center;
+    width: calc(60px * (1/var(--scale)));
+    height: calc(100px * (1/var(--scale)));
+    z-index: 3;
+   
+}
+
+
+.marker img {
+    border-radius: 100%;
+    border: calc(1px * (1/var(--scale))) black solid;
+    width: calc(50px * (1/var(--scale)));
+   
+    margin: calc(4px * (1/var(--scale)));
+   
+}
+
+
+
+
+
+#areas {
+    transition: .3s ease;
+    position: relative;
+
+    z-index: 3;
+
+    color: white;
+    text-align: center;
+}
+
+#areas p {
+    font-family: comicy;
+
+}
+
+.area-1 {
+    width: 7609px;
+    top: 1201px;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(353deg);
+}
+
+.area-2 {
+    width: 18631px;
+    top: 656px;
+    bottom: auto;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(9deg);
+}
+
+.area-3 {
+    width: 3969px;
+    top: 2081px;
+    bottom: auto;
+    position: absolute;
+    font-size: 154px;
+    pointer-events: none;
+    letter-spacing: -4px;
+    border: 10px;
+    -webkit-text-stroke: 6px #5c5c5c;
+    z-index: 3;
+    transform: rotate(353deg);
+}
+
+.area-4 {
+    width: 22823px;
+    top: 1406px;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(352deg);
+}
+
+.area-5 {
+    width: 13584px;
+    top: 1413px;
+    bottom: auto;
+    position: absolute;
+    font-size: 154px;
+    pointer-events: none;
+    letter-spacing: -4px;
+    border: 10px;
+    -webkit-text-stroke: 6px #5c5c5c;
+    z-index: 3;
+    transform: rotate(353deg);
+}
+
+.area-6 {
+    width: 25036px;
+    top: -11px;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(352deg);
+}
+
+.area-7 {
+    width: 33036px;
+    top: 353px;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(352deg);
+}
+
+.area-8 {
+    width: 33036px;
+    top: 1081px;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(8deg);
+}
+
+.area-9 {
+    width: 39440px;
+    top: 580px;
+    position: absolute;
+    font-size: 364px;
+    pointer-events: none;
+    letter-spacing: -18px;
+    border: 10px;
+    -webkit-text-stroke: 9px #5c5c5c;
+    z-index: 3;
+    transform: rotate(353deg);
+}
+
+
+
+
+
+@font-face {
+    font-family: Comicy;
+    src: url(Fonts/Comicy.ttf);
+
+
+}
+
+@font-face {
+    font-family: Hey Comic;
+    src: url(Fonts/Hey\ Comic.ttf);
+}

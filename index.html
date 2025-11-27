@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="zoom_outer">
+
+        <div id="zoom">
+            <div id="points">
+
+            </div>
+            <div class="map">
+                <table id="z-1" cellspacing="0" cellpadding="0">
+
+                </table>
+                <table id="z-2">
+
+                </table>
+                <table id="z-3">
+                    <p>Mushroom Village</p>
+                </table>
+
+                <div class="map-overlays">
+                    <div id="point">
+
+                    </div>
+                    <div id="monsters">
+
+                        <div id="monsters-yellow-puff-monster" style="display: none;"></div>
+                        <div id="monsters-orange-crazy" style="display: none;"></div>
+                        <div id="monsters-yellow-hairy-monster" style="display: none;"></div>
+                        <div id="monsters-bouncing-mushroom" style="display: none;"></div>
+                        <div id="monsters-mushroom-ball" style="display: none;"></div>
+
+                        <div id="monsters-pumpkin-creeper" style="display: none;"></div>
+                        <div id="monsters-horned-monster" style="display: none;"></div>
+                        <div id="monsters-crab" style="display: none;"></div>
+                        <div id="monsters-mushroom-squish" style="display: none;"></div>
+                        <div id="monsters-aipster" style="display: none;"></div>
+                        <div>
+                            <div class="marker-loc" style="pointer-events: all;" id="parent-temp">
+                                <div class="marker" id="marker-temp">
+                                    <p id="temp-display"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="areas">
+                        <div class="area-1">
+                            <p>Green Bouncer</p>
+                        </div>
+                        <div class="area-2">
+                            <p>Fairy Ville</p>
+                        </div>
+                        <div class="area-3">
+                            <p>Bouncer Cave</p>
+                        </div>
+                        <div class="area-4">
+                            <p>Red Mushroom</p>
+                        </div>
+                        <div class="area-5">
+                            <p>Training Grounds</p>
+                        </div>
+
+                        <div class="area-6">
+                            <p>Windmill</p>
+                        </div>
+                        <div class="area-7">
+                            <p>Mushroom Village</p>
+                        </div>
+
+                        <div class="area-8">
+                            <p>Beach</p>
+                        </div>
+
+                        <div class="area-9">
+                            <p>Haunted Woods</p>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div id="center-dot">
+            <p id="loc-info"></p>
+        </div> -->
+        <div id="controls-area"></div>
+        <div id="show-map" onclick="OpenSidebar();">
+        </div>
+        <div id="sidebar">
+            <h1>HHR MAP</h1>
+            <img src="Images/UI/close_button.png" id="sidebar-close" onclick="CloseSidebar();">
+            <div id="sidebar-container">
+                <div id="container-main">
+                    <img id="search-icon" src="Images/UI/icon-search.png">
+                    <input type="search" id="search" autocomplete="off" placeholder="Search monsters, items, etc.">
+                    <div class="container-set">
+                        <p>Show Interior / Hidden Areas</p>
+                        <div id="checkbox-areas" onclick="ToggleAreas('')"></div>
+                    </div>
+                    <div class="container-set" id="cont-gap">
+                        <p>Show Monster Variants</p>
+                        <div id="checkbox-variants" onclick="ToggleVariant();">
+                        </div>
+                    </div>
+
+                </div>
+                <div id="container-category">
+                    <div id="category-monsters" onclick="ToggleCategory('monsters');">
+                        <img src="Images/UI/category_monsters.png">
+                    </div>
+                    <div id="category-items" onclick="ToggleCategory('items');">
+                        <img src="Images/UI/category_items.png">
+                    </div>
+                    <div id="category-npc" onclick="ToggleCategory('npc');">
+                        <img src="Images/UI/category_npc.png">
+                    </div>
+                    <div id="category-environment" onclick="ToggleCategory('environment');">
+                        <img src="Images/UI/category_environment.png">
+                    </div>
+                    <div id="category-settings" onclick="ToggleCategory('settings');">
+                        <img src="Images/UI/category_settings.png">
+                    </div>
+                </div>
+                <div id="container-result">
+
+                </div>
+                <div id="container-monsters">
+                    <p id="container-monsters-p">MONSTERS</p>
+                    <div class="container-set-m">
+                        <div class="monster-select-all" onclick="SelectAllMonster();"></div>
+                        <p>Select All</p>
+                        <div class="monster-clear" onclick="ClearAllMonster();"></div>
+                        <p>Clear</p>
+                    </div>
+                    <div class="monster-list">
+                        <div id="monster-container">
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <div id="container-items"></div>
+
+                <div id="container-npc"></div>
+
+                <div id="container-environment">
+                    
+                </div>
+
+                <div id="container-settings">
+                    <p id="container-settings-p">SETTINGS</p>
+                    <div class="settings-container">
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+<script src="map_function.js">
+
+</script>
+<script src="menu_function.js">
+
+</script>
+<script src="map_markers.js">
+</script>
+
+</script>
+<script src="development_function.js">
+</script>
+
+</html>

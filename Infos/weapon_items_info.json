@@ -1,0 +1,49 @@
+[
+    {
+        "name": "halberd",
+        "class": "warrior",
+        "two_handed": true,
+        "power": 0,
+        "level": 0,
+        "price": 0,
+        "description": ""
+    }
+    ,
+    {
+        "name": "",
+        "class": "",
+        "two_handed": true,
+        "power": 0,
+        "level": 0,
+        "price": 0,
+        "description": ""
+    }
+    , {
+        "name": "",
+        "class": "",
+        "two_handed": true,
+        "power": 0,
+        "level": 0,
+        "price": 0,
+        "description": ""
+    }
+    , {
+        "name": "",
+        "class": "",
+        "two_handed": true,
+        "power": 0,
+        "level": 0,
+        "price": 0,
+        "description": ""
+    }
+    , {
+        "name": "",
+        "class": "",
+        "two_handed": true,
+        "power": 0,
+        "level": 0,
+        "price": 0,
+        "description": ""
+    }
+    
+]
